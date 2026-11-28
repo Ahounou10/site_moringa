@@ -21,7 +21,8 @@ const products = [
         unit: "100 g",
         icon: "🌿",
         image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: "Bestseller"
+        badge: "Bestseller",
+        description: "Une poudre végétale de moringa, proposée en format 100 g. Une façon pratique d'intégrer cette plante à vos préparations culinaires."
     },
 
     {
@@ -32,7 +33,8 @@ const products = [
         unit: "250 g",
         icon: "🌱",
         image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: "Nouveau"
+        badge: "Nouveau",
+        description: "Une poudre végétale de moringa en format familial de 250 g, adaptée à une utilisation régulière en cuisine."
     },
 
     {
@@ -43,7 +45,8 @@ const products = [
         unit: "100 ml",
         icon: "🫒",
         image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: ""
+        badge: "",
+        description: "Une huile de moringa en flacon de 100 ml. Consultez l'étiquette du produit pour connaître sa composition et ses conseils d'utilisation."
     },
 
     {
@@ -54,7 +57,8 @@ const products = [
         unit: "250 ml",
         icon: "🌿",
         image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: ""
+        badge: "",
+        description: "Une huile de moringa en format 250 ml. Un format plus généreux pour ceux qui souhaitent disposer d'une plus grande quantité."
     },
 
     {
@@ -65,7 +69,8 @@ const products = [
         unit: "20 sachets",
         icon: "🍵",
         image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: "Nouveau"
+        badge: "Nouveau",
+        description: "Une infusion au moringa présentée en boîte de 20 sachets, pratique pour préparer une tasse à tout moment de la journée."
     },
 
     {
@@ -76,7 +81,8 @@ const products = [
         unit: "50 g",
         icon: "🍃",
         image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: ""
+        badge: "",
+        description: "Un thé au moringa nature en format 50 g. À préparer selon les indications figurant sur l'emballage."
     },
 
     {
@@ -87,7 +93,8 @@ const products = [
         unit: "3 produits",
         icon: "🎁",
         image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: "Populaire"
+        badge: "Populaire",
+        description: "Un pack découverte réunissant 3 produits. Le contenu exact du pack sera à confirmer auprès de la boutique."
     },
 
     {
@@ -98,7 +105,8 @@ const products = [
         unit: "300 g",
         icon: "🌿",
         image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
-        badge: ""
+        badge: "",
+        description: "Un produit Moringa Premium proposé en format 300 g. Consultez l'emballage pour les détails sur sa composition."
     }
 
 ];
@@ -337,6 +345,14 @@ function renderProducts() {
 
                     </button>
 
+                    <button
+                        class="details-btn"
+                        type="button"
+                        data-details="${product.id}"
+                    >
+                        Voir les détails
+                    </button>
+
                 </div>
 
             </article>
@@ -369,6 +385,17 @@ function renderProducts() {
 
 
     /*
+        Ouvrir la fiche détaillée du produit
+    */
+    document
+        .querySelectorAll("[data-details]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                showProductDetails(Number(button.dataset.details));
+            });
+        });
+
+    /*
         Boutons Ajouter au panier
     */
 
@@ -392,6 +419,48 @@ function renderProducts() {
         });
 
 }
+
+
+/* =====================================================
+   FICHE DÉTAILLÉE DU PRODUIT
+===================================================== */
+
+function showProductDetails(productId) {
+    const product = products.find(item => item.id === productId);
+    if (!product) return;
+
+    const modal = $("#productModal");
+    $("#productModalImage").src = product.image;
+    $("#productModalImage").alt = `Illustration de ${product.name}`;
+    $("#productModalCategory").textContent = product.category;
+    $("#productModalName").textContent = product.name;
+    $("#productModalUnit").textContent = product.unit;
+    $("#productModalPrice").textContent = money(product.price);
+    $("#productModalDescription").textContent = product.description;
+    $("#productModalAdd").dataset.add = product.id;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeProductDetails() {
+    const modal = $("#productModal");
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+$("#closeProductModal").onclick = closeProductDetails;
+$("#productModal").addEventListener("click", event => {
+    if (event.target.id === "productModal") closeProductDetails();
+});
+$("#productModalAdd").onclick = event => {
+    const id = Number(event.currentTarget.dataset.add);
+    closeProductDetails();
+    addToCart(id);
+};
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeProductDetails();
+});
 
 
 /* =====================================================
