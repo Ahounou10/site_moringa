@@ -3103,3 +3103,156 @@ body.scroll-locked {
         animation: none !important;
     }
 }
+
+
+/* =========================================
+   CORRECTIONS MOBILE ET DÉBORDEMENT HORIZONTAL
+========================================= */
+
+/* Le panneau panier fermé est déplacé hors écran par transform.
+   On empêche ce débordement visuel d'élargir la page. */
+html {
+    overflow-x: clip;
+}
+
+body {
+    min-width: 0;
+}
+
+/* Le verrouillage conserve la position via le top inline défini en JS. */
+body.scroll-locked {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+/* Les colonnes peuvent rétrécir au lieu de pousser le viewport. */
+.hero,
+.about-grid,
+.contact-grid,
+.product-grid,
+.benefit-grid,
+.review-grid {
+    min-width: 0;
+}
+
+.hero > *,
+.about-grid > *,
+.contact-grid > *,
+.product-grid > *,
+.benefit-grid > *,
+.review-grid > * {
+    min-width: 0;
+}
+
+/* En-tête compact : le logo et les commandes restent dans la largeur mobile. */
+.header {
+    gap: 10px;
+    min-width: 0;
+}
+
+.logo {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.logo > span:last-child {
+    min-width: 0;
+}
+
+.header-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding-inline: 12px;
+    }
+
+    .logo {
+        gap: 7px;
+    }
+
+    .logo-mark {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 1.1rem;
+    }
+
+    .logo strong {
+        font-size: 0.92rem;
+        white-space: nowrap;
+    }
+
+    .logo small {
+        font-size: 0.52rem;
+        white-space: nowrap;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .icon-btn,
+    .menu-btn {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .cart-btn {
+        flex: 0 0 auto;
+        min-width: 38px;
+        min-height: 36px;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 8px;
+    }
+
+    .cart-btn b {
+        min-width: 18px;
+        height: 18px;
+        font-size: 0.68rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .header {
+        padding-inline: 9px;
+        gap: 6px;
+    }
+
+    .logo {
+        gap: 5px;
+    }
+
+    .logo strong {
+        font-size: 0.84rem;
+    }
+
+    .logo small {
+        font-size: 0.48rem;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+
+    .icon-btn,
+    .menu-btn {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .cart-btn {
+        min-width: 34px;
+        padding-inline: 6px;
+    }
+}
