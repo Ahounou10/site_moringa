@@ -2840,3 +2840,58 @@ summary:focus-visible {
         transition: none !important;
     }
 }
+
+
+/* État vide de la recherche catalogue */
+.empty-results {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 32px 20px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.empty-results-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: #e8ede3;
+    color: #244b37;
+    font-size: 1.8rem;
+}
+
+.empty-results h3 {
+    color: var(--text);
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+}
+
+.empty-results p {
+    max-width: 360px;
+    margin: 7px 0 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.empty-results-reset {
+    padding: 10px 18px;
+    border: 1px solid #879b7a;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.empty-results-reset:hover {
+    background: rgba(135, 155, 122, 0.12);
+}
