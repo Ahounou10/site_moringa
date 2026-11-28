@@ -2002,9 +2002,15 @@ h2 {
 }
 
 .hero-orb,
-.hero-product,
-.leaf {
+.hero-product {
     display: none;
+}
+
+/* Les feuilles restent visibles dans le visuel d'accueil pour leur animation. */
+.hero-visual .leaf {
+    display: block;
+    z-index: 1;
+    filter: drop-shadow(0 3px 5px rgba(20, 35, 25, 0.18));
 }
 
 .hero-card {
