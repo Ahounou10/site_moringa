@@ -122,6 +122,9 @@ let cart = JSON.parse(
 
 let activeCategory = "Tous";
 
+let lastAddedProductId = null;
+let cartToastTimeout = null;
+
 /*
     Empêche la page derrière les panneaux et fenêtres
     de défiler, tout en conservant le défilement interne.
@@ -186,6 +189,37 @@ const cartCount = () => {
     );
 
 };
+
+/* Petit retour visuel quand un article rejoint le panier. */
+function showCartToast(product) {
+    let toast = $("#cartToast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "cartToast";
+        toast.className = "cart-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.append(toast);
+    }
+
+    toast.textContent = product.name + " ajouté au panier";
+    toast.classList.remove("is-visible");
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+
+    window.clearTimeout(cartToastTimeout);
+    cartToastTimeout = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+    }, 2200);
+}
+
+function animateCartCount() {
+    const badge = $("#cartCount");
+    badge.classList.remove("cart-count-bump");
+    void badge.offsetWidth;
+    badge.classList.add("cart-count-bump");
+}
 
 
 const cartTotal = () => {
@@ -586,10 +620,11 @@ function addToCart(productId) {
     }
 
 
+    lastAddedProductId = productId;
     saveCart();
-
     renderCart();
-
+    animateCartCount();
+    showCartToast(product);
     openCart();
 
 }
@@ -619,7 +654,7 @@ function renderCart() {
 
         cart.map(item => `
 
-            <div class="cart-row">
+            <div class="cart-row ${item.id === lastAddedProductId ? "cart-row-added" : ""}">
 
                 <div class="cart-thumb">
 
@@ -691,6 +726,8 @@ function renderCart() {
             </div>
 
         `).join("");
+
+    lastAddedProductId = null;
 
 
     /*
