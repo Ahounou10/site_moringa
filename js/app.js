@@ -646,7 +646,6 @@ function addToCart(productId) {
     renderCart();
     animateCartCount();
     showCartToast(product);
-    openCart();
 
 }
 
