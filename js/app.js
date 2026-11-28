@@ -20,7 +20,7 @@ const products = [
         price: 5000,
         unit: "100 g",
         icon: "🌿",
-        image: "https://aryaaorganic.com/cdn/shop/files/Firefly_moringa_powder_wooden_table_7236.jpg?v=1738755067&width=2048", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: "Bestseller"
     },
 
@@ -31,7 +31,7 @@ const products = [
         price: 8500,
         unit: "250 g",
         icon: "🌱",
-        image: "https://aryaaorganic.com/cdn/shop/files/Firefly_moringa_powder_wooden_table_7236.jpg?v=1738755067&width=2048", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: "Nouveau"
     },
 
@@ -42,7 +42,7 @@ const products = [
         price: 7500,
         unit: "100 ml",
         icon: "🫒",
-        image: "https://static.wixstatic.com/media/803c53_4167449179b6444bbe498a13b11df605~mv2.jpg/v1/fill/w_1024%2Ch_1024%2Cal_c/803c53_4167449179b6444bbe498a13b11df605~mv2.jpg", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: ""
     },
 
@@ -53,7 +53,7 @@ const products = [
         price: 12000,
         unit: "250 ml",
         icon: "🌿",
-        image: "https://static.wixstatic.com/media/803c53_4167449179b6444bbe498a13b11df605~mv2.jpg/v1/fill/w_1024%2Ch_1024%2Cal_c/803c53_4167449179b6444bbe498a13b11df605~mv2.jpg", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: ""
     },
 
@@ -64,7 +64,7 @@ const products = [
         price: 4500,
         unit: "20 sachets",
         icon: "🍵",
-        image: "https://cdn.sanity.io/images/0vv8moc6/chroma/daeda9e7d18de4a0c67844deb62923a99eebe580-3983x3000.jpg?auto=format&fit=crop", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: "Nouveau"
     },
 
@@ -75,7 +75,7 @@ const products = [
         price: 6000,
         unit: "50 g",
         icon: "🍃",
-        image: "https://cdn.sanity.io/images/0vv8moc6/chroma/daeda9e7d18de4a0c67844deb62923a99eebe580-3983x3000.jpg?auto=format&fit=crop", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: ""
     },
 
@@ -86,7 +86,7 @@ const products = [
         price: 15000,
         unit: "3 produits",
         icon: "🎁",
-        image: "https://aryaaorganic.com/cdn/shop/files/Firefly_moringa_powder_wooden_table_7236.jpg?v=1738755067&width=2048", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: "Populaire"
     },
 
@@ -97,7 +97,7 @@ const products = [
         price: 10000,
         unit: "300 g",
         icon: "🌿",
-        image: "https://aryaaorganic.com/cdn/shop/files/Firefly_moringa_powder_wooden_table_7236.jpg?v=1738755067&width=2048", // Image illustrative, pas une photo du conditionnement vendu
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
         badge: ""
     }
 
