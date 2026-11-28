@@ -2653,3 +2653,111 @@ summary:focus-visible {
         min-height: 135px;
     }
 }
+
+
+/* =========================================
+   FICHE DÉTAILLÉE DES PRODUITS
+========================================= */
+.details-btn {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--primary);
+    background: transparent;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease;
+}
+
+.details-btn:hover {
+    background: rgba(135, 155, 122, 0.12);
+    border-color: var(--sage);
+}
+
+.product-modal {
+    z-index: 1200;
+}
+
+.product-modal-box {
+    width: min(820px, 100%);
+    max-width: 820px;
+    padding: 28px;
+}
+
+.product-modal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 30px;
+}
+
+.product-modal-visual {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f0f1e9;
+}
+
+.product-modal-visual img {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    padding: 16px;
+}
+
+.product-modal-content h2 {
+    margin: 10px 0;
+    color: var(--text);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.product-modal-unit {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.product-modal-description {
+    margin: 18px 0;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.product-modal-price {
+    display: block;
+    margin: 0 0 20px;
+    color: var(--primary);
+    font-size: 1.35rem;
+}
+
+.product-modal-content .btn {
+    width: 100%;
+}
+
+@media (max-width: 650px) {
+    .product-modal-box {
+        padding: 22px 18px;
+    }
+
+    .product-modal-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .product-modal-visual {
+        min-height: 190px;
+        max-height: 240px;
+    }
+
+    .product-modal-visual img {
+        max-height: 230px;
+    }
+}
