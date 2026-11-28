@@ -242,10 +242,15 @@ function renderProducts() {
                 product.category === activeCategory;
 
 
+            const searchableText = [
+                product.name,
+                product.category,
+                product.unit,
+                product.description
+            ].join(" ").toLowerCase();
+
             const matchesSearch =
-                product.name
-                    .toLowerCase()
-                    .includes(search);
+                searchableText.includes(search);
 
 
             return (
@@ -259,13 +264,26 @@ function renderProducts() {
     if (filteredProducts.length === 0) {
 
         $("#productGrid").innerHTML = `
-            <p style="
-                grid-column:1/-1;
-                color:var(--muted);
-            ">
-                Aucun produit trouvé.
-            </p>
+            <div class="empty-results">
+                <span class="empty-results-icon" aria-hidden="true">⌕</span>
+                <h3>Aucun produit trouvé</h3>
+                <p>Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+                <button class="empty-results-reset" type="button" id="resetProductSearch">
+                    Voir tous les produits
+                </button>
+            </div>
         `;
+
+        $("#resetProductSearch").addEventListener("click", () => {
+            $("#searchInput").value = "";
+            activeCategory = "Tous";
+
+            document.querySelectorAll(".filter").forEach(button => {
+                button.classList.toggle("active", button.dataset.category === "Tous");
+            });
+
+            renderProducts();
+        });
 
         return;
 
