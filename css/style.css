@@ -1861,11 +1861,33 @@ body.dark {
 }
 
 .nav a {
+    position: relative;
+    padding: 8px 0;
     transition: color 180ms ease;
 }
 
-.nav a:hover {
+.nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 1px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
     color: var(--primary);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
 .icon-btn,
@@ -2617,11 +2639,13 @@ summary:focus-visible {
     height: 100%;
     object-fit: contain;
     padding: 14px;
-    transition: transform 300ms ease;
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.product-card:hover .product-img img {
-    transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+    .product-card:hover .product-img img {
+        transform: scale(1.055);
+    }
 }
 
 .product-placeholder {
@@ -2805,6 +2829,12 @@ summary:focus-visible {
 
 .product-card .add-btn {
     box-shadow: 0 4px 12px rgba(36, 75, 55, 0.12);
+    transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card .add-btn.is-added {
+    background: #52734f;
+    box-shadow: 0 3px 10px rgba(36, 75, 55, 0.1);
 }
 
 .product-card .add-btn:hover {
