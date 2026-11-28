@@ -20,6 +20,7 @@ const products = [
         price: 5000,
         unit: "100 g",
         icon: "🌿",
+        image: "", // À compléter avec la photo réelle du produit
         badge: "Bestseller"
     },
 
@@ -30,6 +31,7 @@ const products = [
         price: 8500,
         unit: "250 g",
         icon: "🌱",
+        image: "", // À compléter avec la photo réelle du produit
         badge: "Nouveau"
     },
 
@@ -40,6 +42,7 @@ const products = [
         price: 7500,
         unit: "100 ml",
         icon: "🫒",
+        image: "", // À compléter avec la photo réelle du produit
         badge: ""
     },
 
@@ -50,6 +53,7 @@ const products = [
         price: 12000,
         unit: "250 ml",
         icon: "🌿",
+        image: "", // À compléter avec la photo réelle du produit
         badge: ""
     },
 
@@ -60,6 +64,7 @@ const products = [
         price: 4500,
         unit: "20 sachets",
         icon: "🍵",
+        image: "", // À compléter avec la photo réelle du produit
         badge: "Nouveau"
     },
 
@@ -70,6 +75,7 @@ const products = [
         price: 6000,
         unit: "50 g",
         icon: "🍃",
+        image: "", // À compléter avec la photo réelle du produit
         badge: ""
     },
 
@@ -80,6 +86,7 @@ const products = [
         price: 15000,
         unit: "3 produits",
         icon: "🎁",
+        image: "", // À compléter avec la photo réelle du produit
         badge: "Populaire"
     },
 
@@ -90,6 +97,7 @@ const products = [
         price: 10000,
         unit: "300 g",
         icon: "🌿",
+        image: "", // À compléter avec la photo réelle du produit
         badge: ""
     }
 
@@ -283,9 +291,12 @@ function renderProducts() {
                 }
 
 
-                <div class="product-img">
+                <div class="product-img ${product.image ? "has-image" : "is-placeholder"}">
 
-                    ${product.icon}
+                    ${product.image
+                        ? `<img src="${product.image}" alt="${product.name} — ${product.unit}" loading="lazy">`
+                        : `<span class="product-placeholder" aria-hidden="true">${product.icon}</span>`
+                    }
 
                 </div>
 
