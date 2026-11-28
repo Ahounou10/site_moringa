@@ -221,6 +221,25 @@ function animateCartCount() {
     badge.classList.add("cart-count-bump");
 }
 
+/* Confirme brièvement l'ajout directement sur le bouton du produit. */
+const addButtonTimeouts = new WeakMap();
+
+function showAddedButtonFeedback(button) {
+    const originalLabel = button.dataset.originalLabel || button.textContent.trim();
+    button.dataset.originalLabel = originalLabel;
+    button.textContent = "Ajouté ✓";
+    button.classList.add("is-added");
+
+    window.clearTimeout(addButtonTimeouts.get(button));
+    const timeout = window.setTimeout(() => {
+        button.textContent = originalLabel;
+        button.classList.remove("is-added");
+        addButtonTimeouts.delete(button);
+    }, 1400);
+
+    addButtonTimeouts.set(button, timeout);
+}
+
 
 const cartTotal = () => {
 
@@ -521,6 +540,8 @@ function renderProducts() {
                             button.dataset.add
                         )
                     );
+
+                    showAddedButtonFeedback(button);
 
                 }
             );
