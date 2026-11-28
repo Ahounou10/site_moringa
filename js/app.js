@@ -400,7 +400,7 @@ function renderProducts() {
     */
 
     document
-        .querySelectorAll("[data-add]")
+        .querySelectorAll("#productGrid [data-add]")
         .forEach(button => {
 
             button.addEventListener(
