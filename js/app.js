@@ -122,6 +122,38 @@ let cart = JSON.parse(
 
 let activeCategory = "Tous";
 
+/*
+    Empêche la page derrière les panneaux et fenêtres
+    de défiler, tout en conservant le défilement interne.
+*/
+let lockedScrollY = null;
+
+function updateScrollLock() {
+    const shouldLock =
+        $("#cartPanel").classList.contains("open") ||
+        $("#productModal").classList.contains("show") ||
+        $("#checkoutModal").classList.contains("show");
+
+    if (shouldLock && lockedScrollY === null) {
+        lockedScrollY = window.scrollY;
+        document.body.style.setProperty(
+            "--scroll-lock-top",
+            `-${lockedScrollY}px`
+        );
+        document.body.classList.add("scroll-locked");
+        return;
+    }
+
+    if (!shouldLock && lockedScrollY !== null) {
+        const previousScrollY = lockedScrollY;
+        lockedScrollY = null;
+        document.body.classList.remove("scroll-locked");
+        document.body.style.removeProperty("--scroll-lock-top");
+        window.scrollTo(0, previousScrollY);
+    }
+}
+
+
 
 /* =====================================================
    OUTILS
@@ -483,12 +515,14 @@ function showProductDetails(productId) {
     $("#productModalAdd").dataset.add = product.id;
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
+    updateScrollLock();
 }
 
 function closeProductDetails() {
     const modal = $("#productModal");
     modal.classList.remove("show");
     modal.setAttribute("aria-hidden", "true");
+    updateScrollLock();
 }
 
 $("#closeProductModal").onclick = closeProductDetails;
@@ -800,6 +834,8 @@ function openCart() {
         .classList
         .add("open");
 
+    updateScrollLock();
+
 
     $("#overlay")
         .classList
@@ -813,6 +849,8 @@ function closeCart() {
     $("#cartPanel")
         .classList
         .remove("open");
+
+    updateScrollLock();
 
 
     $("#overlay")
@@ -855,6 +893,8 @@ $("#checkoutBtn").onclick = () => {
         .classList
         .add("show");
 
+    updateScrollLock();
+
 };
 
 
@@ -867,6 +907,8 @@ $("#closeModal").onclick = () => {
     $("#checkoutModal")
         .classList
         .remove("show");
+
+    updateScrollLock();
 
 };
 
