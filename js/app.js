@@ -138,11 +138,11 @@ function updateScrollLock() {
         $("#checkoutModal").classList.contains("show");
 
     if (shouldLock && lockedScrollY === null) {
-        lockedScrollY = window.scrollY;
-        document.body.style.setProperty(
-            "--scroll-lock-top",
-            `-${lockedScrollY}px`
-        );
+        lockedScrollY = window.scrollY || window.pageYOffset;
+
+        // Le top est appliqué directement au body pour figer la page
+        // à sa position actuelle, notamment sur les navigateurs mobiles.
+        document.body.style.top = `-${lockedScrollY}px`;
         document.body.classList.add("scroll-locked");
         return;
     }
@@ -150,9 +150,19 @@ function updateScrollLock() {
     if (!shouldLock && lockedScrollY !== null) {
         const previousScrollY = lockedScrollY;
         lockedScrollY = null;
+
         document.body.classList.remove("scroll-locked");
-        document.body.style.removeProperty("--scroll-lock-top");
-        window.scrollTo(0, previousScrollY);
+        document.body.style.removeProperty("top");
+
+        // Attendre que le body retrouve son flux normal avant de restaurer
+        // la position. "instant" évite l'animation smooth globale de la page.
+        requestAnimationFrame(() => {
+            window.scrollTo({
+                left: 0,
+                top: previousScrollY,
+                behavior: "instant"
+            });
+        });
     }
 }
 
