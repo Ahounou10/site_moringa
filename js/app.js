@@ -20,7 +20,9 @@ const products = [
         price: 5000,
         unit: "100 g",
         icon: "🌿",
-        badge: "Bestseller"
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "Bestseller",
+        description: "Une poudre végétale de moringa, proposée en format 100 g. Une façon pratique d'intégrer cette plante à vos préparations culinaires."
     },
 
     {
@@ -30,7 +32,9 @@ const products = [
         price: 8500,
         unit: "250 g",
         icon: "🌱",
-        badge: "Nouveau"
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "Nouveau",
+        description: "Une poudre végétale de moringa en format familial de 250 g, adaptée à une utilisation régulière en cuisine."
     },
 
     {
@@ -40,7 +44,9 @@ const products = [
         price: 7500,
         unit: "100 ml",
         icon: "🫒",
-        badge: ""
+        image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "",
+        description: "Une huile de moringa en flacon de 100 ml. Consultez l'étiquette du produit pour connaître sa composition et ses conseils d'utilisation."
     },
 
     {
@@ -50,7 +56,9 @@ const products = [
         price: 12000,
         unit: "250 ml",
         icon: "🌿",
-        badge: ""
+        image: "https://cdn.pixabay.com/photo/2020/05/13/09/55/glass-5166844_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "",
+        description: "Une huile de moringa en format 250 ml. Un format plus généreux pour ceux qui souhaitent disposer d'une plus grande quantité."
     },
 
     {
@@ -60,7 +68,9 @@ const products = [
         price: 4500,
         unit: "20 sachets",
         icon: "🍵",
-        badge: "Nouveau"
+        image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "Nouveau",
+        description: "Une infusion au moringa présentée en boîte de 20 sachets, pratique pour préparer une tasse à tout moment de la journée."
     },
 
     {
@@ -70,7 +80,9 @@ const products = [
         price: 6000,
         unit: "50 g",
         icon: "🍃",
-        badge: ""
+        image: "https://cdn.pixabay.com/photo/2017/05/18/16/33/tea-leaves-2324079_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "",
+        description: "Un thé au moringa nature en format 50 g. À préparer selon les indications figurant sur l'emballage."
     },
 
     {
@@ -80,7 +92,9 @@ const products = [
         price: 15000,
         unit: "3 produits",
         icon: "🎁",
-        badge: "Populaire"
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "Populaire",
+        description: "Un pack découverte réunissant 3 produits. Le contenu exact du pack sera à confirmer auprès de la boutique."
     },
 
     {
@@ -90,7 +104,9 @@ const products = [
         price: 10000,
         unit: "300 g",
         icon: "🌿",
-        badge: ""
+        image: "https://cdn.pixabay.com/photo/2021/08/22/09/31/moringa-6564668_1280.jpg", // Illustration Pixabay, pas une photo du conditionnement vendu
+        badge: "",
+        description: "Un produit Moringa Premium proposé en format 300 g. Consultez l'emballage pour les détails sur sa composition."
     }
 
 ];
@@ -105,6 +121,41 @@ let cart = JSON.parse(
 );
 
 let activeCategory = "Tous";
+
+let lastAddedProductId = null;
+let cartToastTimeout = null;
+
+/*
+    Empêche la page derrière les panneaux et fenêtres
+    de défiler, tout en conservant le défilement interne.
+*/
+let lockedScrollY = null;
+
+function updateScrollLock() {
+    const shouldLock =
+        $("#cartPanel").classList.contains("open") ||
+        $("#productModal").classList.contains("show") ||
+        $("#checkoutModal").classList.contains("show");
+
+    if (shouldLock && lockedScrollY === null) {
+        lockedScrollY = window.scrollY;
+        document.body.style.setProperty(
+            "--scroll-lock-top",
+            `-${lockedScrollY}px`
+        );
+        document.body.classList.add("scroll-locked");
+        return;
+    }
+
+    if (!shouldLock && lockedScrollY !== null) {
+        const previousScrollY = lockedScrollY;
+        lockedScrollY = null;
+        document.body.classList.remove("scroll-locked");
+        document.body.style.removeProperty("--scroll-lock-top");
+        window.scrollTo(0, previousScrollY);
+    }
+}
+
 
 
 /* =====================================================
@@ -138,6 +189,56 @@ const cartCount = () => {
     );
 
 };
+
+/* Petit retour visuel quand un article rejoint le panier. */
+function showCartToast(product) {
+    let toast = $("#cartToast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "cartToast";
+        toast.className = "cart-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.append(toast);
+    }
+
+    toast.textContent = product.name + " ajouté au panier";
+    toast.classList.remove("is-visible");
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+
+    window.clearTimeout(cartToastTimeout);
+    cartToastTimeout = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+    }, 2200);
+}
+
+function animateCartCount() {
+    const badge = $("#cartCount");
+    badge.classList.remove("cart-count-bump");
+    void badge.offsetWidth;
+    badge.classList.add("cart-count-bump");
+}
+
+/* Confirme brièvement l'ajout directement sur le bouton du produit. */
+const addButtonTimeouts = new WeakMap();
+
+function showAddedButtonFeedback(button) {
+    const originalLabel = button.dataset.originalLabel || button.textContent.trim();
+    button.dataset.originalLabel = originalLabel;
+    button.textContent = "Ajouté ✓";
+    button.classList.add("is-added");
+
+    window.clearTimeout(addButtonTimeouts.get(button));
+    const timeout = window.setTimeout(() => {
+        button.textContent = originalLabel;
+        button.classList.remove("is-added");
+        addButtonTimeouts.delete(button);
+    }, 1400);
+
+    addButtonTimeouts.set(button, timeout);
+}
 
 
 const cartTotal = () => {
@@ -226,10 +327,15 @@ function renderProducts() {
                 product.category === activeCategory;
 
 
+            const searchableText = [
+                product.name,
+                product.category,
+                product.unit,
+                product.description
+            ].join(" ").toLowerCase();
+
             const matchesSearch =
-                product.name
-                    .toLowerCase()
-                    .includes(search);
+                searchableText.includes(search);
 
 
             return (
@@ -243,13 +349,26 @@ function renderProducts() {
     if (filteredProducts.length === 0) {
 
         $("#productGrid").innerHTML = `
-            <p style="
-                grid-column:1/-1;
-                color:var(--muted);
-            ">
-                Aucun produit trouvé.
-            </p>
+            <div class="empty-results">
+                <span class="empty-results-icon" aria-hidden="true">⌕</span>
+                <h3>Aucun produit trouvé</h3>
+                <p>Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+                <button class="empty-results-reset" type="button" id="resetProductSearch">
+                    Voir tous les produits
+                </button>
+            </div>
         `;
+
+        $("#resetProductSearch").addEventListener("click", () => {
+            $("#searchInput").value = "";
+            activeCategory = "Tous";
+
+            document.querySelectorAll(".filter").forEach(button => {
+                button.classList.toggle("active", button.dataset.category === "Tous");
+            });
+
+            renderProducts();
+        });
 
         return;
 
@@ -267,6 +386,10 @@ function renderProducts() {
 
             <article
                 class="product-card reveal"
+                data-open-product="${product.id}"
+                tabindex="0"
+                role="group"
+                aria-label="Découvrir ${product.name}, ${product.unit}, ${money(product.price)}"
                 style="--animation-delay: ${index * 0.08}s;"
             >
 
@@ -283,9 +406,12 @@ function renderProducts() {
                 }
 
 
-                <div class="product-img">
+                <div class="product-img ${product.image ? "has-image" : "is-placeholder"}">
 
-                    ${product.icon}
+                    ${product.image
+                        ? `<img src="${product.image}" alt="Illustration de ${product.name} — ${product.unit}" loading="lazy">`
+                        : `<span class="product-placeholder" aria-hidden="true">${product.icon}</span>`
+                    }
 
                 </div>
 
@@ -326,6 +452,14 @@ function renderProducts() {
 
                     </button>
 
+                    <button
+                        class="details-btn"
+                        type="button"
+                        data-details="${product.id}"
+                    >
+                        Voir les détails
+                    </button>
+
                 </div>
 
             </article>
@@ -334,6 +468,27 @@ function renderProducts() {
 
         ).join("");
 
+
+    /*
+        Toute la carte ouvre la fiche produit.
+        Les boutons conservent leurs actions propres.
+    */
+    document
+        .querySelectorAll("#productGrid [data-open-product]")
+        .forEach(card => {
+            card.addEventListener("click", event => {
+                if (event.target.closest("button, a, input")) return;
+                showProductDetails(Number(card.dataset.openProduct));
+            });
+
+            card.addEventListener("keydown", event => {
+                if (event.target !== card) return;
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    showProductDetails(Number(card.dataset.openProduct));
+                }
+            });
+        });
 
     /*
         Observer les nouvelles cartes
@@ -358,11 +513,22 @@ function renderProducts() {
 
 
     /*
+        Ouvrir la fiche détaillée du produit
+    */
+    document
+        .querySelectorAll("[data-details]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                showProductDetails(Number(button.dataset.details));
+            });
+        });
+
+    /*
         Boutons Ajouter au panier
     */
 
     document
-        .querySelectorAll("[data-add]")
+        .querySelectorAll("#productGrid [data-add]")
         .forEach(button => {
 
             button.addEventListener(
@@ -375,12 +541,58 @@ function renderProducts() {
                         )
                     );
 
+                    showAddedButtonFeedback(button);
+
                 }
             );
 
         });
 
 }
+
+
+/* =====================================================
+   FICHE DÉTAILLÉE DU PRODUIT
+===================================================== */
+
+function showProductDetails(productId) {
+    const product = products.find(item => item.id === productId);
+    if (!product) return;
+
+    const modal = $("#productModal");
+    $("#productModalImage").src = product.image;
+    $("#productModalImage").alt = `Illustration de ${product.name}`;
+    $("#productModalCategory").textContent = product.category;
+    $("#productModalName").textContent = product.name;
+    $("#productModalUnit").textContent = product.unit;
+    $("#productModalPrice").textContent = money(product.price);
+    $("#productModalDescription").textContent = product.description;
+    $("#productModalAdd").dataset.add = product.id;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    updateScrollLock();
+}
+
+function closeProductDetails() {
+    const modal = $("#productModal");
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    updateScrollLock();
+}
+
+$("#closeProductModal").onclick = closeProductDetails;
+$("#productModal").addEventListener("click", event => {
+    if (event.target.id === "productModal") closeProductDetails();
+});
+$("#productModalAdd").onclick = event => {
+    const id = Number(event.currentTarget.dataset.add);
+    closeProductDetails();
+    addToCart(id);
+};
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeProductDetails();
+});
 
 
 /* =====================================================
@@ -429,11 +641,11 @@ function addToCart(productId) {
     }
 
 
+    lastAddedProductId = productId;
     saveCart();
-
     renderCart();
-
-    openCart();
+    animateCartCount();
+    showCartToast(product);
 
 }
 
@@ -462,7 +674,7 @@ function renderCart() {
 
         cart.map(item => `
 
-            <div class="cart-row">
+            <div class="cart-row ${item.id === lastAddedProductId ? "cart-row-added" : ""}">
 
                 <div class="cart-thumb">
 
@@ -534,6 +746,8 @@ function renderCart() {
             </div>
 
         `).join("");
+
+    lastAddedProductId = null;
 
 
     /*
@@ -677,6 +891,8 @@ function openCart() {
         .classList
         .add("open");
 
+    updateScrollLock();
+
 
     $("#overlay")
         .classList
@@ -690,6 +906,8 @@ function closeCart() {
     $("#cartPanel")
         .classList
         .remove("open");
+
+    updateScrollLock();
 
 
     $("#overlay")
@@ -732,6 +950,8 @@ $("#checkoutBtn").onclick = () => {
         .classList
         .add("show");
 
+    updateScrollLock();
+
 };
 
 
@@ -744,6 +964,8 @@ $("#closeModal").onclick = () => {
     $("#checkoutModal")
         .classList
         .remove("show");
+
+    updateScrollLock();
 
 };
 
