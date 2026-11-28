@@ -2676,7 +2676,7 @@ summary:focus-visible {
 
 .details-btn:hover {
     background: rgba(135, 155, 122, 0.12);
-    border-color: var(--sage);
+    border-color: #879b7a;
 }
 
 .product-modal {
