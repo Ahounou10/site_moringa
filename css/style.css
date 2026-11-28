@@ -2895,3 +2895,33 @@ summary:focus-visible {
 .empty-results-reset:hover {
     background: rgba(135, 155, 122, 0.12);
 }
+
+
+/* Verrouillage de la page derrière le panier et les fenêtres modales */
+body.scroll-locked {
+    position: fixed;
+    top: var(--scroll-lock-top, 0);
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.cart-panel {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.cart-items,
+.modal,
+.modal-box {
+    overscroll-behavior: contain;
+}
+
+.modal {
+    touch-action: pan-y;
+}
+
+.modal-box {
+    max-height: calc(100dvh - 40px);
+}
