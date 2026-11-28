@@ -283,6 +283,10 @@ function renderProducts() {
 
             <article
                 class="product-card reveal"
+                data-open-product="${product.id}"
+                tabindex="0"
+                role="group"
+                aria-label="Découvrir ${product.name}, ${product.unit}, ${money(product.price)}"
                 style="--animation-delay: ${index * 0.08}s;"
             >
 
@@ -361,6 +365,27 @@ function renderProducts() {
 
         ).join("");
 
+
+    /*
+        Toute la carte ouvre la fiche produit.
+        Les boutons conservent leurs actions propres.
+    */
+    document
+        .querySelectorAll("#productGrid [data-open-product]")
+        .forEach(card => {
+            card.addEventListener("click", event => {
+                if (event.target.closest("button, a, input")) return;
+                showProductDetails(Number(card.dataset.openProduct));
+            });
+
+            card.addEventListener("keydown", event => {
+                if (event.target !== card) return;
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    showProductDetails(Number(card.dataset.openProduct));
+                }
+            });
+        });
 
     /*
         Observer les nouvelles cartes
