@@ -2925,3 +2925,66 @@ body.scroll-locked {
 .modal-box {
     max-height: calc(100dvh - 40px);
 }
+
+
+/* =========================================
+   MICRO-ANIMATIONS — PETITES TOUCHES VIVANTES
+========================================= */
+
+/* Feuilles décoratives : mouvement lent et discret dans le hero. */
+.leaf-1 { animation: moringa-leaf-float 6.5s ease-in-out infinite; }
+.leaf-2 { animation: moringa-leaf-float 7.5s ease-in-out -2.5s infinite reverse; }
+
+@keyframes moringa-leaf-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+    50% { transform: translate3d(0, -9px, 0) rotate(5deg); }
+}
+
+/* Le compteur réagit lorsqu’un produit est ajouté. */
+.cart-count-bump { animation: cart-count-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes cart-count-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.28); }
+    75% { transform: scale(0.94); }
+    100% { transform: scale(1); }
+}
+
+/* Le nouvel article apparaît doucement dans le panier. */
+.cart-row-added { animation: cart-row-enter 360ms ease both; }
+
+@keyframes cart-row-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confirmation courte, visible même lorsque le panier s’ouvre. */
+.cart-toast {
+    position: fixed;
+    z-index: 1300;
+    left: 50%;
+    bottom: 24px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fffefa;
+    box-shadow: 0 10px 28px rgba(18, 35, 24, 0.2);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.cart-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 480px) {
+    .cart-toast { bottom: 16px; width: max-content; }
+}
