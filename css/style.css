@@ -2761,3 +2761,82 @@ summary:focus-visible {
         max-height: 230px;
     }
 }
+
+
+/* =========================================
+   FINITIONS ET CONFORT DE NAVIGATION
+========================================= */
+
+/* La carte entière invite à découvrir le produit. */
+.product-card {
+    cursor: pointer;
+}
+
+.product-card:focus-visible {
+    outline: 3px solid rgba(135, 155, 122, 0.72);
+    outline-offset: 4px;
+}
+
+.product-card .product-img {
+    position: relative;
+}
+
+.product-card .product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.product-card .product-info h3 {
+    flex-grow: 1;
+}
+
+.product-card .add-btn,
+.product-card .details-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.product-card .add-btn {
+    box-shadow: 0 4px 12px rgba(36, 75, 55, 0.12);
+}
+
+.product-card .add-btn:hover {
+    background: #193b2a;
+    transform: translateY(-1px);
+}
+
+.product-card .details-btn {
+    min-height: 40px;
+}
+
+.product-modal-box {
+    box-shadow: 0 24px 70px rgba(18, 35, 24, 0.22);
+}
+
+.product-modal-visual {
+    border: 1px solid rgba(36, 75, 55, 0.08);
+}
+
+.product-modal-content .eyebrow {
+    color: var(--sage);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@media (hover: none) {
+    .product-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card .product-img img,
+    .product-card .add-btn {
+        transition: none !important;
+    }
+}
